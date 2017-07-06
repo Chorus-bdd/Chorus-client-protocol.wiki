@@ -6,6 +6,20 @@ In general the sequence of messages after an initial connection should be as fol
 <tr><th>Sender</th><th>Message</th><th>Cardinality</th><th>Description</th></tr>
 <tr><td>Client</td><td>CONNECT</td><td>1</td><td>Announce the connection and send a client id and description</td></tr>
 <tr><td>Client</td><td>PUBLISH_STEP</td><td>1..n</td><td>Publish the details of a Step which can be invoked</td></tr>
+<tr><td>Client</td><td>STEPS_ALIGNED</td><td>1</td><td>Inform Chorus all steps have been published</td></tr>
+</table>
+
+Then.. 1 to n of:
+<table>
+<tr><th>Sender</th><th>Message</th><th>Cardinality</th><th>Description</th></tr>
+<tr><td>Interpreter</td><td>EXECUTE_STEP</td><td>1</td><td>Tell the client to execute a step</td></tr>
+<tr><td></td><td>either..</td><td></td><td></td></tr>
+<tr><td>Client</td><td>STEP_SUCCEEDED</td><td>1</td><td>Tell the interpreter step PASSED</td></tr>
+<tr><td></td><td>or..</td><td></td><td></td></tr>
+<tr><td>Client</td><td>STEP_FAILED</td><td>1</td><td>Tell the interpreter step FAILED</td></tr>
+</table>
+
+
 
 </table>   
 
