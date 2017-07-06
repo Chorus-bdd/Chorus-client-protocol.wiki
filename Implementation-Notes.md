@@ -2,7 +2,7 @@ The messages defined in the Chorus client protocol allow a connected client to p
 
 In general the sequence of messages after an initial connection should be as follows
        
-Initial Handshaking:
+#### Initial Handshaking:
        
 <table>
 <tr><th>Sender</th><th>Message</th><th>Cardinality</th><th>Description</th></tr>
@@ -11,7 +11,7 @@ Initial Handshaking:
 <tr><td>Client</td><td>STEPS_ALIGNED</td><td>1</td><td>Inform Chorus all steps have been published</td></tr>
 </table>
 
-Then during test execution:
+#### Then during test execution:
 1 to n of:
 <table>
 <tr><th>Sender</th><th>Message</th><th>Cardinality</th><th>Description</th></tr>
