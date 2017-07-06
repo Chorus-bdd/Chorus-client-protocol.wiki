@@ -1,5 +1,7 @@
 The messages defined in the Chorus client protocol allow a connected client to publish the steps it supports, and then have these steps executed as part of a Chorus test scenario
 
+These are JSON messages which are sent over a Web Socket connection established between the Chorus client and the Chorus interpreter (or Chorus step registry)
+
 In general the sequence of messages after an initial connection should be as follows
        
 #### Initial Handshaking:
@@ -8,7 +10,7 @@ In general the sequence of messages after an initial connection should be as fol
 <tr><th>Sender</th><th>Message</th><th>Cardinality</th><th>Description</th></tr>
 <tr><td>Client</td><td>CONNECT</td><td>1</td><td>Announce the connection and send a client id and description</td></tr>
 <tr><td>Client</td><td>PUBLISH_STEP</td><td>1..n</td><td>Publish the details of a Step which can be invoked</td></tr>
-<tr><td>Client</td><td>STEPS_ALIGNED</td><td>1</td><td>Inform Chorus all steps have been published</td></tr>
+<tr><td>Client</td><td>STEPS_ALIGNED</td><td>1</td><td>Inform Chorus all steps have been published. The Chrous interpreter may wait until receiving this message before starting test scenarios</td></tr>
 </table>
 
 #### Then during test execution:
