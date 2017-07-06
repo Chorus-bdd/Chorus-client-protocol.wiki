@@ -1,3 +1,12 @@
+The messages defined in the Chorus client protocol allow a connected client to publish the steps it supports, and then have these steps executed as part of a Chorus test scenario
+
+In general the sequence of messages after an initial connection should be as follows
+              
+<table>
+<tr><th>Sender</th><th>Message</th><th>Description</th></tr>
+</table>   
+
+
 
 ### Concurrency of step invocations
 
