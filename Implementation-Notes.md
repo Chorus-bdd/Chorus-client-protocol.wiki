@@ -1,7 +1,9 @@
 The messages defined in the Chorus client protocol allow a connected client to publish the steps it supports, and then have these steps executed as part of a Chorus test scenario
 
 In general the sequence of messages after an initial connection should be as follows
-              
+       
+Initial Handshaking:
+       
 <table>
 <tr><th>Sender</th><th>Message</th><th>Cardinality</th><th>Description</th></tr>
 <tr><td>Client</td><td>CONNECT</td><td>1</td><td>Announce the connection and send a client id and description</td></tr>
@@ -9,7 +11,8 @@ In general the sequence of messages after an initial connection should be as fol
 <tr><td>Client</td><td>STEPS_ALIGNED</td><td>1</td><td>Inform Chorus all steps have been published</td></tr>
 </table>
 
-Then.. 1 to n of:
+Then during test execution:
+1 to n of:
 <table>
 <tr><th>Sender</th><th>Message</th><th>Cardinality</th><th>Description</th></tr>
 <tr><td>Interpreter</td><td>EXECUTE_STEP</td><td>1</td><td>Tell the client to execute a step</td></tr>
