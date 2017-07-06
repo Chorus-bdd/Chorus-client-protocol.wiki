@@ -1,38 +1,31 @@
 
 ### Concurrency of step invocations
 
-In general it's expected that only one Chorus interpreter will execute steps on a connected client at a time, and that steps will be executed sequentially
-If the interpreter sends an 'EXECUTE_STEP' message while a step is already executing, a STEP_FAILURE should be sent with a description which includes
-'A step is already executing ' and the executionId of the step in progress
+In general it's expected that only one Chorus interpreter will execute steps on a connected client at a time, and that steps will not be executed concurrently
 
 ### Timeouts
 
 The Chorus interpreter sends a timeout period in seconds along with the EXECUTE_STEP message
-If no response is received in this time, the interpreter will fail the step, fail the scenario, and move on
-DISCUSS - should there be an extra message send from the interpter to the client to ask the Chorus client to abort in this case?
+If no response is received in this time, the interpreter will fail the step, and fail the scenario with any subsequent steps skipped
 
 ### Handling latencies
 
-Since this is distributed testing, some steps which check or assert pass/fail conditions may need to be allowed some time to evaluate
+Since this is distributed testing there are latencies involved, and some steps which check or assert pass/fail conditions may need to be allowed some time to succeed
 
-For example, if there are two connected UI clients under test, and a button click in one UI sends a message which leads to an extra row in grid in another,
-then we may need to allow some time for that message to be send and arrive, and the grid to be populated.
+#### Handling latencies - Step Retry
 
-In Java, steps can be annotated with @PassesWithin to allow some time for a condition to pass, e.g:
+When publishing a step, the client can configure certain steps (generally those which assert conditions which may fail due to latencies) to have a 'retry' period. This is done by sending a > 0 'retryDuration' in the PUBLISH_STEP message. 
 
-    @PassesWithin(length=5)
-    @Step("there are (\d+) rows in the grid")
-    public void checkRowsInGrid(int rowCount) {
-          assertEquals(rowCount, grid.getRowCount());
-    }
+If a retry duration is specified, this operates in the following manner - First the interpreter sends the client an initial EXECUTE_STEP, and at this point the retry period is deemed to have started. During the retry period, any STEP_FAILED sent back to the interpreter by the client will be ignored, and an additional execution / re-run of the step will be requested by sending a new EXECUTE_STEP request after a small delay (the retryInterval). This will continue until either the retry period expires, or the client returns a STEP_SUCCEEDED. 
 
-When executing this step, Chorus will run the assertion periodically (every 100ms, configurable) for 5 seconds until the first time it passes.
-Only if 5 seconds elapses within the assertion passing, then the step is considered to have failed
+If no STEP_SUCCEEDED is sent before the retry period expires, then the interpreter will consider the step has timed out, and will fail the step using the STEP_FAILED details which it last received from the client
 
-Each Chorus client implementation will likely need a similar mechanism for steps which assert conditions.
+Using the retry mechanism can simplify implementing the client step logic, since no blocking/waiting is required client side -  with a retry set the client can simply check the conditions and pass/fail as appropriate within the period. 
 
-A similar concept is
-@PassesThroughout(length=2)
-This can be used to check that a condition is true initially, and continues to be true for a a period of time
+#### Handling Latencies - Custom
+
+It is also possible for a client to implement it's own waiting for a condition to be satisfied. The interpreter will wait for a result message to come back until the timeout period specified in the EXECUTE_STEP message has expired. If at this point no STEP_FAILED or STEP_SUCCEEDED has been sent back to the interpreter, the interpreter will fail the step.
+
+
 
 
