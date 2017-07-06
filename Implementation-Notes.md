@@ -3,7 +3,10 @@ The messages defined in the Chorus client protocol allow a connected client to p
 In general the sequence of messages after an initial connection should be as follows
               
 <table>
-<tr><th>Sender</th><th>Message</th><th>Description</th></tr>
+<tr><th>Sender</th><th>Message</th><th>Cardinality</th><th>Description</th></tr>
+<tr><td>Client</td><td>CONNECT</td><td>1</td><td>Announce the connection and send a client id and description</td></tr>
+<tr><td>Client</td><td>PUBLISH_STEP</td><td>1..n</td><td>Publish the details of a Step which can be invoked</td></tr>
+
 </table>   
 
 
